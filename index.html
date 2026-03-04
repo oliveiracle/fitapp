@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLEINO FIT — Bodybuilding System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js"></script>
+</head>
+<body>
+
+  <!-- BACKGROUND CANVAS -->
+  <canvas id="particles"></canvas>
+  <div class="grid-overlay"></div>
+
+  <!-- HEADER -->
+  <header id="app-header">
+    <div class="header-logo">
+      CLEINO<span class="logo-accent">FIT</span><span class="logo-dot">.</span>
+    </div>
+    <div class="header-center">
+      <div class="header-date" id="header-date"></div>
+      <div class="header-time" id="header-time"></div>
+    </div>
+    <div class="header-right">
+      <button class="btn-spotify" id="music-btn">
+        <i class="fab fa-apple"></i> <span id="music-btn-text">Connect Apple Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MUSIC PLAYER BAR -->
+  <div id="music-bar" class="spotify-bar hidden">
+    <div class="sp-art-wrap">
+      <img id="sp-art" src="" alt="" />
+    </div>
+    <div class="sp-track-info">
+      <div class="sp-title" id="sp-title">Not playing</div>
+      <div class="sp-artist" id="sp-artist">—</div>
+    </div>
+    <div class="sp-controls">
+      <button class="sp-btn" id="sp-prev" title="Previous"><i class="fas fa-backward-step"></i></button>
+      <button class="sp-btn sp-play-btn" id="sp-play" title="Play/Pause"><i class="fas fa-play" id="sp-play-icon"></i></button>
+      <button class="sp-btn" id="sp-next" title="Next"><i class="fas fa-forward-step"></i></button>
+    </div>
+    <div class="sp-volume-wrap">
+      <i class="fas fa-volume-high sp-vol-icon"></i>
+      <input type="range" id="sp-vol" min="0" max="100" value="80" class="sp-vol-slider" />
+    </div>
+    <div class="sp-playlist-wrap">
+      <button class="sp-btn sp-playlist-btn" id="sp-open-playlist" title="Open Workout Playlist">
+        <i class="fas fa-list-music"></i> Workout Mix
+      </button>
+    </div>
+  </div>
+
+  <!-- TODAY BANNER -->
+  <section id="today-banner">
+    <div class="today-label">TODAY'S MISSION</div>
+    <div class="today-info">
+      <div class="today-day-name" id="today-day-name">MONDAY</div>
+      <div class="today-workout-name" id="today-workout-name">CHEST + TRICEPS</div>
+      <div class="today-sub" id="today-sub">Push Day A</div>
+    </div>
+    <div class="today-stats">
+      <div class="stat-chip">
+        <span class="stat-num" id="ex-count">7</span>
+        <span class="stat-lbl">Exercises</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="sets-count">27</span>
+        <span class="stat-lbl">Sets</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="vol-est">~65</span>
+        <span class="stat-lbl">Minutes</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-num" id="progress-pct">0%</span>
+        <span class="stat-lbl">Done</span>
+      </div>
+    </div>
+    <div class="today-progress-bar">
+      <div class="today-progress-fill" id="today-progress-fill" style="width:0%"></div>
+    </div>
+  </section>
+
+  <!-- WEEK CALENDAR -->
+  <nav class="week-nav" id="week-nav">
+    <button class="day-btn" data-day="1">
+      <span class="day-short">MON</span>
+      <span class="day-code">Push A</span>
+      <span class="day-icon"><i class="fas fa-dumbbell"></i></span>
+    </button>
+    <button class="day-btn" data-day="2">
+      <span class="day-short">TUE</span>
+      <span class="day-code">Pull A</span>
+      <span class="day-icon"><i class="fas fa-arrows-alt-v"></i></span>
+    </button>
+    <button class="day-btn" data-day="3">
+      <span class="day-short">WED</span>
+      <span class="day-code">Legs</span>
+      <span class="day-icon"><i class="fas fa-running"></i></span>
+    </button>
+    <button class="day-btn" data-day="4">
+      <span class="day-short">THU</span>
+      <span class="day-code">Push B</span>
+      <span class="day-icon"><i class="fas fa-bolt"></i></span>
+    </button>
+    <button class="day-btn" data-day="5">
+      <span class="day-short">FRI</span>
+      <span class="day-code">Arms</span>
+      <span class="day-icon"><i class="fas fa-fire"></i></span>
+    </button>
+    <button class="day-btn" data-day="6">
+      <span class="day-short">SAT</span>
+      <span class="day-code">Cardio</span>
+      <span class="day-icon"><i class="fas fa-heart-pulse"></i></span>
+    </button>
+    <button class="day-btn" data-day="0">
+      <span class="day-short">SUN</span>
+      <span class="day-code">Rest</span>
+      <span class="day-icon"><i class="fas fa-moon"></i></span>
+    </button>
+  </nav>
+
+  <!-- MAIN WORKOUT AREA -->
+  <main id="app-main">
+    <div id="exercise-list"></div>
+  </main>
+
+  <!-- REST TIMER OVERLAY -->
+  <div id="rest-timer" class="rest-timer hidden">
+    <div class="timer-inner">
+      <div class="timer-label">REST TIMER</div>
+      <div class="timer-circle">
+        <svg class="timer-svg" viewBox="0 0 120 120">
+          <circle class="timer-track" cx="60" cy="60" r="52"/>
+          <circle class="timer-ring" id="timer-ring" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-display" id="timer-display">01:30</div>
+      </div>
+      <div class="timer-exercise" id="timer-exercise-name">Next: —</div>
+      <div class="timer-actions">
+        <button class="timer-btn timer-skip" id="timer-skip"><i class="fas fa-forward"></i> Skip</button>
+        <button class="timer-btn timer-add" id="timer-add">+30s</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP MODAL (for Apple Music) -->
+  <div id="setup-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div class="modal-icon"><i class="fab fa-apple"></i></div>
+      <h2>Connect Apple Music</h2>
+      <p>To use Apple Music integration you need an Apple Developer account.</p>
+      <ol class="setup-steps">
+        <li>Go to <strong>developer.apple.com</strong> → Certificates, IDs & Profiles</li>
+        <li>Create a MusicKit Key and download it</li>
+        <li>Note your Team ID and Key ID</li>
+        <li>Paste your Developer Token below</li>
+        <li>Click Connect to authorize</li>
+      </ol>
+      <div class="modal-input-row">
+        <input type="text" id="token-input" placeholder="Paste Developer Token here..." autocomplete="off" />
+        <button class="btn-connect" id="btn-connect-music"><i class="fab fa-apple"></i> Connect</button>
+      </div>
+      <p class="modal-note">Apple Music subscription required for playback control.</p>
+    </div>
+  </div>
+
+  <!-- FAB GROUP -->
+  <div class="fab-group">
+    <button class="fab fab-reset" id="fab-reset" title="Reset today's progress">
+      <i class="fas fa-rotate-left"></i>
+    </button>
+    <button class="fab fab-top" id="fab-top" title="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="applemusic.js"></script>
+</body>
+</html>
